@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>fy2026</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #d6f0ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+    }
+
+    h1 {
+      font-size: 18px;
+      color: #ff6fae;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 20px;
+      background: #ff6fae;
+      color: white;
+      font-size: 14px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: 20px;
+      font-size: 24px;
+      animation: naik 2s forwards;
+    }
+
+    @keyframes naik {
+      to {
+        transform: translateY(-120px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Selamat Tahun Baru ya, Aulya!!!</h1>
+    <p>
+      Semoga 2026 dan seterusnya<br>
+      jadi tahun yang lebih baik 🌈
+    </p>
+
+    <button onclick="love()">Sentuh ini 💖</button><br>
+    <button onclick="playMusic()">Putar Musik 🎶</button>
+
+    <p style="font-size:12px;color:#888;margin-top:15px;">
+      Dari Haykal
+    </p>
+  </div>
+
+  <audio id="musik">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function love() {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerText = "💖";
+      h.style.left = Math.random() * 80 + "vw";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 2000);
+    }
+
+    function playMusic() {
+      document.getElementById("musik").play();
+    }
+  </script>
+
+</body>
+</html>
+
